@@ -1,6 +1,6 @@
 # Hami Model evaluation preview 1
 
-[Aggregate counts](scores.csv) · [Bisher entity breakdown](bisher-aggregate.json) · [Artifact fingerprints](manifest.json)
+[Pinned model artifact](https://huggingface.co/najdresearch/hami-model/tree/900a31f0e9b1a89fbc0516b38e91d4995aae42a1) · [Aggregate counts](scores.csv) · [Bisher entity breakdown](bisher-aggregate.json) · [Artifact fingerprints](manifest.json)
 
 This evaluation snapshot covers 14,786 previously evaluated records across 67
 slices. Twenty-three slices correspond to the [Hami benchmark

@@ -10,7 +10,8 @@
     "Hami Model": {
       "format": "WebAssembly",
       "sha256": "59f32d76cb94f24eabf51fb3517828ddb5ee9325cb66105a85c95a081ae724dc",
-      "bytes": 3527829
+      "bytes": 3527829,
+      "url": "https://huggingface.co/najdresearch/hami-model/tree/900a31f0e9b1a89fbc0516b38e91d4995aae42a1"
     },
     "Hami Sans": {
       "format": "WOFF2",
