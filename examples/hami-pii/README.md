@@ -2,6 +2,8 @@
 
 [Dataset](https://huggingface.co/datasets/najdresearch/pii) · [Build and annotation guide](https://github.com/najdresearch/datasets/tree/55b31bc/examples/hami-pii) · [Results](results.json)
 
+[Hami Model evaluation preview 1](preview-1/) contains the current preview artifact fingerprints and aggregate regression counts.
+
 ## Reproduce both detectors
 
 From this directory use Python 3.10+ and Node 20.6+. The runner verifies the dataset SHA-256, strips labels before inference and scores each detector on identical inputs.

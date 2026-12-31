@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "release_channel": "preview",
+  "reference_edition": "hami-v1-reference-v2",
+  "previously_evaluated_records": 14786,
+  "slices": 67,
+  "website_panels": 23,
+  "full_regression_gate_passed": false,
+  "artifacts": {
+    "Hami Model": {
+      "format": "WebAssembly",
+      "sha256": "59f32d76cb94f24eabf51fb3517828ddb5ee9325cb66105a85c95a081ae724dc",
+      "bytes": 3527829
+    },
+    "Hami Sans": {
+      "format": "WOFF2",
+      "sha256": "2de7814b1ebf9273533e6ce1aef0ef1e0f016fdf89eb832b77c6f2ee3d9904f0",
+      "bytes": 198288
+    }
+  }
+}

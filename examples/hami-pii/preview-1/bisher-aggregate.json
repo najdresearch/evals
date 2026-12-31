@@ -1,0 +1,53 @@
+{
+  "ACCOUNT_NUMBER": {
+    "entities": 36,
+    "exposed_chars": 108,
+    "incomplete": 7,
+    "leaking_messages": 7,
+    "wholly_missed": 5
+  },
+  "ADDRESS": {
+    "entities": 43,
+    "exposed_chars": 1202,
+    "incomplete": 43,
+    "leaking_messages": 43,
+    "wholly_missed": 18
+  },
+  "BANK_ACCOUNT_NUMBER": {
+    "entities": 24,
+    "exposed_chars": 56,
+    "incomplete": 5,
+    "leaking_messages": 5,
+    "wholly_missed": 0
+  },
+  "EMAIL": {
+    "entities": 38,
+    "exposed_chars": 0,
+    "incomplete": 0,
+    "wholly_missed": 0
+  },
+  "IBAN": {
+    "entities": 18,
+    "exposed_chars": 0,
+    "incomplete": 0,
+    "wholly_missed": 0
+  },
+  "PERSON": {
+    "entities": 96,
+    "exposed_chars": 404,
+    "incomplete": 42,
+    "leaking_messages": 42,
+    "wholly_missed": 24
+  },
+  "PHONE_NUMBER": {
+    "entities": 59,
+    "exposed_chars": 146,
+    "incomplete": 15,
+    "leaking_messages": 15,
+    "wholly_missed": 15
+  },
+  "_total": {
+    "leaking_messages": 96,
+    "messages": 192
+  }
+}
