@@ -57,6 +57,9 @@ def metrics(c):
 
     hits = c["gold"] - c["exposed"]
     return dict(
+        fully_covered=rate(c["positive"] - c["miss"], c["positive"]),
+        clean_accuracy=rate(c["clean"] - c["alarm"], c["clean"]),
+        character_recall=rate(hits, c["gold"]),
         leakage=rate(c["miss"], c["positive"]),
         clean_alarm=rate(c["alarm"], c["clean"]),
         precision=rate(hits, c["predicted"]),

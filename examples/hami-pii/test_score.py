@@ -22,3 +22,17 @@ class ScoreTest(unittest.TestCase):
         for a, b in [(-1, 1), (0, 2), (True, 1), (0, 0)]:
             with self.assertRaises(ValueError):
                 measure("a", [], [{"start": a, "end": b}])
+
+    def test_coverage_and_controls(self):
+        from run import report
+
+        span = {"start": 0, "end": 1}
+        data = {
+            "a": dict(text="أ", spans=[span], language="ar", sector="hr"),
+            "b": dict(text="B", spans=[], language="en", sector="hr"),
+        }
+        r = report(data, data)
+        self.assertEqual(r["all"]["fully_covered"], 1)
+        self.assertEqual(r["sector"]["hr"]["clean_accuracy"], 1)
+        self.assertIsNone(r["language"]["en"]["fully_covered"])
+        self.assertIsNone(r["language"]["ar"]["clean_accuracy"])

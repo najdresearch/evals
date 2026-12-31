@@ -1,4 +1,4 @@
-# Najd Benchmark
+# Najd Evals
 
 Versioned task definitions, scoring code, baselines and reproducible reports for Arabic and Saudi AI evaluation. This package consumes datasets from Hugging Face. Arena owns managed jobs and public presentation.
 
@@ -20,7 +20,7 @@ Versioned task definitions, scoring code, baselines and reproducible reports for
 ```sh
 uv sync --extra dev
 uv run pytest
-uv run najd-benchmark --cases /path/to/cases.jsonl --responses /path/to/responses.jsonl
+uv run najd-evals --cases /path/to/cases.jsonl --responses /path/to/responses.jsonl
 ```
 
 Download `datasets/najd-benchmark/2026.09.27/cases.jsonl` from [this immutable dataset revision](https://huggingface.co/datasets/najdresearch/najd-benchmark/tree/3fa471f6c8ed2ebc37a8b60d40c88170d682b569). Each response line contains `case_id` and `output`. See the [task guide](docs/tasks/arabic-mmlu-key-v1.md) for formats, baselines and metrics.
@@ -33,7 +33,7 @@ This revision removes review annotations without changing case content. The 104-
 | Repository | Owns |
 |---|---|
 | [datasets](https://github.com/najdresearch/datasets) | Source collection, cleaning, normalization, generation and pinned data releases |
-| benchmark | Task definitions, shared execution/scoring package and local reports |
+| evals | Task definitions, shared execution/scoring package and local reports |
 | [najd-arena](https://github.com/najdresearch/najd-arena) | Authentication, quotas, orchestration, evidence, publication and web results |
 
 Local CLI reports are for development and cannot be uploaded as Arena-publishable results. Public Arena reporting requires a website-managed run, evidence checks and the applicable publication approvals. Moving the remaining execution logic into this package is planned; no duplicate scoring implementation should be added to Arena.

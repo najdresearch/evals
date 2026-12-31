@@ -1,22 +1,39 @@
-# Hami PII benchmark v1
+# PII detection · Najd Evals
 
-[Data and annotation guide](https://github.com/najdresearch/datasets/tree/main/examples/hami-pii)
+[Dataset](https://huggingface.co/datasets/najdresearch/pii) · [Build and annotation guide](https://github.com/najdresearch/datasets/tree/55b31bc/examples/hami-pii) · [Results](results.json)
 
-## Run the development benchmark
+## Reproduce both detectors
 
-Use Python 3.10+ and Node.js 20.6+ in a temporary copy of this directory. The scorer has no dependencies. It uses an empty prediction baseline if no output file is provided.
+From this directory use Python 3.10+ and Node 20.6+. The runner verifies the dataset SHA-256, strips labels before inference and scores each detector on identical inputs.
 
 ```sh
-curl -fsSL https://huggingface.co/datasets/najdresearch/hami-pii/resolve/v1.0-1231/dev.jsonl -o dev.jsonl
-echo 'bcea96619d1717768d3fa6778ca4cda8bb833b104c27d442c10b9609d25d731c  dev.jsonl' | shasum -a 256 -c -
+npm ci --ignore-scripts
 python3 -m unittest
-python3 score.py dev.jsonl
-npm install --ignore-scripts --no-save @najdresearch/hami@2026.12.31
-node predict.mjs dev.jsonl > model.jsonl
-node predict.mjs dev.jsonl --font > font.jsonl
-python3 score.py dev.jsonl model.jsonl
-python3 score.py dev.jsonl font.jsonl
+python3 run.py > report.json
+diff -u results.json report.json
 ```
+
+| SDK detector | Fully covered | Clean messages left alone | Entities covered |
+|---|---:|---:|---:|
+| Hami Model | 36/36 | 18/18 | 60/60 |
+| Hami Sans | 17/36 | 12/18 | 39/60 |
+
+These are development checks on 18 related families. The report includes separate language and sector counts. Full coverage is one minus leakage. Clean accuracy is one minus the clean alarm rate. Character recall is the covered fraction of labeled non-space characters. There were zero invalid predictions and no retries or paid calls. No generation budget or prompt applies. This run does not measure runtime performance or restoration.
+
+## Compare your detector
+
+```sh
+curl -fsSL https://huggingface.co/datasets/najdresearch/pii/resolve/a6442bbae11dfa7a8e0a424015c7a397f3ad33b0/dev.jsonl -o dev.jsonl
+echo 'bcea96619d1717768d3fa6778ca4cda8bb833b104c27d442c10b9609d25d731c  dev.jsonl' | shasum -a 256 -c -
+python3 score.py dev.jsonl
+python3 score.py dev.jsonl predictions.jsonl
+```
+
+For a contribution include adapter source, pinned dependencies, dataset revision, execution settings and aggregate counts. Exclude prompts, sensitive text and secrets. Reviewers should rerun the adapter before listing it.
+
+## Earlier multi-source study
+
+[Archived aggregate counts](panel.json) preserve the [published comparison](https://najdresearch.com/hami/#detector-comparison), including original provenance before the repository rename. Only the six test slices contribute to the 1,152-message headline. Sum counts before dividing. Supplementary slices may overlap. Missing systems were not evaluated. Artifact sizes describe different formats. These aggregates cannot reconstruct restricted inputs or establish equivalence to a new SDK run.
 
 ## Contract and baseline
 

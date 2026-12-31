@@ -13,6 +13,7 @@ dependencies = [
 [project.scripts]
 najd-contract = "najd_benchmark.contract_cli:main"
 najd-benchmark = "najd_benchmark.cli:main"
+najd-evals = "najd_benchmark.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9", "ruff>=0.11,<1"]
