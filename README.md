@@ -2,6 +2,8 @@
 
 Versioned task definitions, scoring code, baselines and reproducible reports for Arabic and Saudi AI evaluation. This package consumes datasets from Hugging Face. Arena owns managed jobs and public presentation.
 
+[Hami PII benchmark](examples/hami-pii/) · Bilingual leakage, false alarms and entity coverage.
+
 ## What works today
 
 | Capability | Status |
