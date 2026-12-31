@@ -1,0 +1,10 @@
+{
+  "id": "evals",
+  "title": "Najd Evals",
+  "tag": "Scoring",
+  "summary": "Validate task contracts and score saved model responses against a pinned dataset.",
+  "version": "0.2.0",
+  "link": "View projects",
+  "local": "http://127.0.0.1:4386/projects/",
+  "url": "https://najdresearch.com/projects/"
+}
